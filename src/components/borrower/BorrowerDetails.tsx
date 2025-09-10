@@ -149,38 +149,43 @@ export function BorrowerDetails() {
                   </div>
                 ))}
 
-                <div className="flex flex-col sm:flex-row gap-2 mt-4">
+                <div className="space-y-2 mt-4">
+                  {/* First row: Request Docs and Send to Valuer */}
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="text-xs sm:text-sm flex-1"
+                      onClick={() =>
+                        handleAction("request-docs", activeBorrower.id)
+                      }
+                      disabled={actionLoading === "request-docs"}
+                    >
+                      <FileText className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
+                      {actionLoading === "request-docs"
+                        ? "Requesting..."
+                        : "Request Docs"}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="text-xs sm:text-sm flex-1"
+                      onClick={() =>
+                        handleAction("send-valuer", activeBorrower.id)
+                      }
+                      disabled={actionLoading === "send-valuer"}
+                    >
+                      <Send className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
+                      {actionLoading === "send-valuer"
+                        ? "Sending..."
+                        : "Send to Valuer"}
+                    </Button>
+                  </div>
+                  
+                  {/* Second row: Approve button full width */}
                   <Button
-                    variant="outline"
                     size="sm"
-                    className="text-xs sm:text-sm"
-                    onClick={() =>
-                      handleAction("request-docs", activeBorrower.id)
-                    }
-                    disabled={actionLoading === "request-docs"}
-                  >
-                    <FileText className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
-                    {actionLoading === "request-docs"
-                      ? "Requesting..."
-                      : "Request Docs"}
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="text-xs sm:text-sm"
-                    onClick={() =>
-                      handleAction("send-valuer", activeBorrower.id)
-                    }
-                    disabled={actionLoading === "send-valuer"}
-                  >
-                    <Send className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
-                    {actionLoading === "send-valuer"
-                      ? "Sending..."
-                      : "Send to Valuer"}
-                  </Button>
-                  <Button
-                    size="sm"
-                    className="text-xs sm:text-sm"
+                    className="text-xs sm:text-sm w-full"
                     onClick={() => handleAction("approve", activeBorrower.id)}
                     disabled={actionLoading === "approve"}
                   >
