@@ -34,26 +34,29 @@ function BorrowerCard({
 
   return (
     <div
-      className={`p-4 border rounded-lg cursor-pointer transition-all hover:shadow-md ${
+      className={`p-3 sm:p-4 border rounded-lg cursor-pointer transition-all hover:shadow-md ${
         isActive
           ? "border-primary bg-primary/5"
           : "border-border hover:border-primary/50"
       }`}
       onClick={onClick}
     >
-      <div className="flex justify-between items-start mb-2">
-        <h3 className="font-semibold text-sm">{borrower.name}</h3>
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-2">
+        <h3 className="font-semibold text-sm sm:text-base truncate">{borrower.name}</h3>
         <Badge
-          className={`text-xs ${getStatusColor(borrower.status)}`}
+          className={`text-xs ${getStatusColor(borrower.status)} flex-shrink-0`}
           variant="secondary"
         >
           {borrower.status}
         </Badge>
       </div>
-      <p className="text-sm text-muted-foreground mb-2">{borrower.loan_type}</p>
-      <p className="text-right font-medium text-sm">
-        ${borrower.amount.toLocaleString()}
-      </p>
+      <p className="text-xs sm:text-sm text-muted-foreground mb-2 truncate">{borrower.loan_type}</p>
+      <div className="flex justify-between items-center">
+        <span className="text-xs text-muted-foreground">Amount:</span>
+        <p className="font-medium text-sm sm:text-base">
+          ${borrower.amount.toLocaleString()}
+        </p>
+      </div>
     </div>
   );
 }
@@ -122,81 +125,72 @@ export function BorrowerPipeline() {
     );
   }
 
-  const getCurrentBorrowers = () => {
-    switch (activeTab) {
-      case "new":
-        return pipeline.new;
-      case "in_review":
-        return pipeline.in_review;
-      case "approved":
-        return pipeline.approved;
-      default:
-        return [];
-    }
-  };
-
   return (
     <Card className="h-full flex flex-col">
-      <CardHeader className="pb-4">
-        <CardTitle className="text-lg">Borrower Pipeline</CardTitle>
+      <CardHeader className="pb-2 sm:pb-4">
+        <CardTitle className="text-lg sm:text-xl">Borrower Pipeline</CardTitle>
       </CardHeader>
-      <CardContent className="flex-1 flex flex-col">
+      <CardContent className="flex-1 flex flex-col overflow-hidden">
         <Tabs
           value={activeTab}
           onValueChange={(value: string) => setActiveTab(value as any)}
           className="flex-1 flex flex-col"
         >
-          <TabsList className="grid w-full grid-cols-3 mb-4">
-            <TabsTrigger value="new">New ({pipeline.new.length})</TabsTrigger>
-            <TabsTrigger value="in_review">
-              In Review ({pipeline.in_review.length})
+          <TabsList className="grid w-full grid-cols-3 mb-3 sm:mb-4 h-9 sm:h-10">
+            <TabsTrigger value="new" className="text-xs sm:text-sm">
+              New ({pipeline.new.length})
             </TabsTrigger>
-            <TabsTrigger value="approved">
+            <TabsTrigger value="in_review" className="text-xs sm:text-sm">
+              Review ({pipeline.in_review.length})
+            </TabsTrigger>
+            <TabsTrigger value="approved" className="text-xs sm:text-sm">
               Approved ({pipeline.approved.length})
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="new" className="flex-1 space-y-3 mt-0">
-            {pipeline.new.map((borrower) => (
-              <BorrowerCard
-                key={borrower.id}
-                borrower={borrower}
-                isActive={activeBorrower?.id === borrower.id}
-                onClick={() => handleBorrowerClick(borrower)}
-              />
-            ))}
-          </TabsContent>
-
-          <TabsContent value="in_review" className="flex-1 space-y-3 mt-0">
-            {pipeline.in_review.map((borrower) => (
-              <BorrowerCard
-                key={borrower.id}
-                borrower={borrower}
-                isActive={activeBorrower?.id === borrower.id}
-                onClick={() => handleBorrowerClick(borrower)}
-              />
-            ))}
-          </TabsContent>
-
-          <TabsContent value="approved" className="flex-1 space-y-3 mt-0">
-            {pipeline.approved.length === 0 ? (
-              <div className="text-center text-muted-foreground py-8">
-                No approved borrowers yet
-              </div>
-            ) : (
-              pipeline.approved.map((borrower) => (
+          <div className="flex-1 overflow-y-auto">
+            <TabsContent value="new" className="space-y-2 sm:space-y-3 mt-0 h-full">
+              {pipeline.new.map((borrower) => (
                 <BorrowerCard
                   key={borrower.id}
                   borrower={borrower}
                   isActive={activeBorrower?.id === borrower.id}
                   onClick={() => handleBorrowerClick(borrower)}
                 />
-              ))
-            )}
-          </TabsContent>
+              ))}
+            </TabsContent>
+
+            <TabsContent value="in_review" className="space-y-2 sm:space-y-3 mt-0 h-full">
+              {pipeline.in_review.map((borrower) => (
+                <BorrowerCard
+                  key={borrower.id}
+                  borrower={borrower}
+                  isActive={activeBorrower?.id === borrower.id}
+                  onClick={() => handleBorrowerClick(borrower)}
+                />
+              ))}
+            </TabsContent>
+
+            <TabsContent value="approved" className="space-y-2 sm:space-y-3 mt-0 h-full">
+              {pipeline.approved.length === 0 ? (
+                <div className="text-center text-muted-foreground py-8 text-sm">
+                  No approved borrowers yet
+                </div>
+              ) : (
+                pipeline.approved.map((borrower) => (
+                  <BorrowerCard
+                    key={borrower.id}
+                    borrower={borrower}
+                    isActive={activeBorrower?.id === borrower.id}
+                    onClick={() => handleBorrowerClick(borrower)}
+                  />
+                ))
+              )}
+            </TabsContent>
+          </div>
         </Tabs>
 
-        <div className="mt-6 pt-4 border-t">
+        <div className="mt-4 pt-3 sm:pt-4 border-t flex-shrink-0">
           <RadioGroup defaultValue="sanitised">
             <div className="flex items-center space-x-2">
               <RadioGroupItem value="sanitised" id="sanitised" />

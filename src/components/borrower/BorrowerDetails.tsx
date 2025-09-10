@@ -102,22 +102,22 @@ export function BorrowerDetails() {
 
   return (
     <Card className="h-full flex flex-col">
-      <CardHeader className="pb-4">
-        <div className="flex items-start justify-between">
-          <div>
-            <CardTitle className="text-xl font-bold">
+      <CardHeader className="pb-3 sm:pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <CardTitle className="text-lg sm:text-xl font-bold truncate">
               {activeBorrower.name}
             </CardTitle>
-            <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
-              <span>{activeBorrower.email}</span>
-              <span>{activeBorrower.phone}</span>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 mt-2 text-xs sm:text-sm text-muted-foreground">
+              <span className="truncate">{activeBorrower.email}</span>
+              <span className="truncate">{activeBorrower.phone}</span>
               <span className="font-medium">
                 ${activeBorrower.loan_amount.toLocaleString()}
               </span>
             </div>
           </div>
           <Badge
-            className={`${getStatusColor(activeBorrower.status)}`}
+            className={`${getStatusColor(activeBorrower.status)} flex-shrink-0`}
             variant="secondary"
           >
             {activeBorrower.status}
@@ -149,39 +149,42 @@ export function BorrowerDetails() {
                   </div>
                 ))}
 
-                <div className="flex gap-2 mt-4">
+                <div className="flex flex-col sm:flex-row gap-2 mt-4">
                   <Button
                     variant="outline"
                     size="sm"
+                    className="text-xs sm:text-sm"
                     onClick={() =>
                       handleAction("request-docs", activeBorrower.id)
                     }
                     disabled={actionLoading === "request-docs"}
                   >
-                    <FileText className="h-4 w-4 mr-2" />
+                    <FileText className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
                     {actionLoading === "request-docs"
                       ? "Requesting..."
-                      : "Request Documents"}
+                      : "Request Docs"}
                   </Button>
                   <Button
                     variant="outline"
                     size="sm"
+                    className="text-xs sm:text-sm"
                     onClick={() =>
                       handleAction("send-valuer", activeBorrower.id)
                     }
                     disabled={actionLoading === "send-valuer"}
                   >
-                    <Send className="h-4 w-4 mr-2" />
+                    <Send className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
                     {actionLoading === "send-valuer"
                       ? "Sending..."
                       : "Send to Valuer"}
                   </Button>
                   <Button
                     size="sm"
+                    className="text-xs sm:text-sm"
                     onClick={() => handleAction("approve", activeBorrower.id)}
                     disabled={actionLoading === "approve"}
                   >
-                    <CheckCircle className="h-4 w-4 mr-2" />
+                    <CheckCircle className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
                     {actionLoading === "approve" ? "Approving..." : "Approve"}
                   </Button>
                 </div>
@@ -193,10 +196,10 @@ export function BorrowerDetails() {
         <Separator />
 
         {/* Loan Summary */}
-        <div className="space-y-4">
-          <h3 className="text-lg font-semibold">Loan Summary</h3>
+        <div className="space-y-3 sm:space-y-4">
+          <h3 className="text-base sm:text-lg font-semibold">Loan Summary</h3>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div>
               <p className="text-sm text-muted-foreground">Employment</p>
               <p className="font-medium">{activeBorrower.employment}</p>

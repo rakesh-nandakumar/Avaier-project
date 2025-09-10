@@ -115,7 +115,7 @@ export const apiService = {
     return { success: true, message: "Escalated to Credit Committee." };
   },
 
-  async getBrokerInfo(id: string): Promise<BrokerInfo> {
+  async getBrokerInfo(_id: string): Promise<BrokerInfo> {
     await delay(300);
     return mockBrokerInfo;
   },
