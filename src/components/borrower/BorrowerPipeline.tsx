@@ -42,7 +42,9 @@ function BorrowerCard({
       onClick={onClick}
     >
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-2">
-        <h3 className="font-semibold text-sm sm:text-base truncate">{borrower.name}</h3>
+        <h3 className="font-semibold text-sm sm:text-base truncate">
+          {borrower.name}
+        </h3>
         <Badge
           className={`text-xs ${getStatusColor(borrower.status)} flex-shrink-0`}
           variant="secondary"
@@ -50,7 +52,9 @@ function BorrowerCard({
           {borrower.status}
         </Badge>
       </div>
-      <p className="text-xs sm:text-sm text-muted-foreground mb-2 truncate">{borrower.loan_type}</p>
+      <p className="text-xs sm:text-sm text-muted-foreground mb-2 truncate">
+        {borrower.loan_type}
+      </p>
       <div className="flex justify-between items-center">
         <span className="text-xs text-muted-foreground">Amount:</span>
         <p className="font-medium text-sm sm:text-base">
@@ -149,7 +153,10 @@ export function BorrowerPipeline() {
           </TabsList>
 
           <div className="flex-1 overflow-y-auto">
-            <TabsContent value="new" className="space-y-2 sm:space-y-3 mt-0 h-full">
+            <TabsContent
+              value="new"
+              className="space-y-2 sm:space-y-3 mt-0 h-full"
+            >
               {pipeline.new.map((borrower) => (
                 <BorrowerCard
                   key={borrower.id}
@@ -160,7 +167,10 @@ export function BorrowerPipeline() {
               ))}
             </TabsContent>
 
-            <TabsContent value="in_review" className="space-y-2 sm:space-y-3 mt-0 h-full">
+            <TabsContent
+              value="in_review"
+              className="space-y-2 sm:space-y-3 mt-0 h-full"
+            >
               {pipeline.in_review.map((borrower) => (
                 <BorrowerCard
                   key={borrower.id}
@@ -171,7 +181,10 @@ export function BorrowerPipeline() {
               ))}
             </TabsContent>
 
-            <TabsContent value="approved" className="space-y-2 sm:space-y-3 mt-0 h-full">
+            <TabsContent
+              value="approved"
+              className="space-y-2 sm:space-y-3 mt-0 h-full"
+            >
               {pipeline.approved.length === 0 ? (
                 <div className="text-center text-muted-foreground py-8 text-sm">
                   No approved borrowers yet

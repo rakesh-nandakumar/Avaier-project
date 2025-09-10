@@ -181,7 +181,7 @@ export function BorrowerDetails() {
                         : "Send to Valuer"}
                     </Button>
                   </div>
-                  
+
                   {/* Second row: Approve button full width */}
                   <Button
                     size="sm"

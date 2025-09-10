@@ -79,14 +79,18 @@ export function BrokerOverview() {
         {brokerInfo && (
           <>
             <div>
-              <h3 className="font-semibold text-base sm:text-lg mb-3 sm:mb-4 truncate">{brokerInfo.name}</h3>
+              <h3 className="font-semibold text-base sm:text-lg mb-3 sm:mb-4 truncate">
+                {brokerInfo.name}
+              </h3>
 
               <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-3 sm:mb-4">
                 <div className="text-center">
                   <div className="text-lg sm:text-2xl font-bold text-primary">
                     {brokerInfo.deals}
                   </div>
-                  <div className="text-xs sm:text-sm text-muted-foreground">Deals</div>
+                  <div className="text-xs sm:text-sm text-muted-foreground">
+                    Deals
+                  </div>
                 </div>
                 <div className="text-center">
                   <div className="text-lg sm:text-2xl font-bold text-green-600">
@@ -100,7 +104,9 @@ export function BrokerOverview() {
                   <div className="text-lg sm:text-2xl font-bold text-orange-600">
                     ${(brokerInfo.pending / 1000).toFixed(1)}k
                   </div>
-                  <div className="text-xs sm:text-sm text-muted-foreground">Pending</div>
+                  <div className="text-xs sm:text-sm text-muted-foreground">
+                    Pending
+                  </div>
                 </div>
               </div>
 
@@ -142,7 +148,9 @@ export function BrokerOverview() {
 
         {/* Onboarding Workflow */}
         <div className="space-y-3 sm:space-y-4">
-          <h4 className="font-semibold text-sm sm:text-base">Onboarding Workflow</h4>
+          <h4 className="font-semibold text-sm sm:text-base">
+            Onboarding Workflow
+          </h4>
 
           {onboardingWorkflow ? (
             <div className="space-y-2 sm:space-y-3">
