@@ -1,0 +1,113 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - heading "DemoApp" [level=1] [ref=e5]
+    - generic [ref=e6]:
+      - button [ref=e7] [cursor=pointer]:
+        - img
+      - button [ref=e8] [cursor=pointer]:
+        - img
+      - button [ref=e9] [cursor=pointer]:
+        - img
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - generic [ref=e13]:
+        - generic [ref=e15]: Borrower Pipeline
+        - generic [ref=e16]:
+          - generic [ref=e17]:
+            - tablist [ref=e18]:
+              - tab "New (2)" [selected] [ref=e19] [cursor=pointer]
+              - tab "In Review (1)" [ref=e20] [cursor=pointer]
+              - tab "Approved (0)" [ref=e21] [cursor=pointer]
+            - tabpanel "New (2)" [ref=e22]:
+              - generic [ref=e23] [cursor=pointer]:
+                - generic [ref=e24] [cursor=pointer]:
+                  - heading "Sarah Dunn" [level=3] [ref=e25] [cursor=pointer]
+                  - generic [ref=e26] [cursor=pointer]: Renew
+                - paragraph [ref=e27] [cursor=pointer]: Home Loan
+                - paragraph [ref=e28] [cursor=pointer]: $300,000
+              - generic [ref=e29] [cursor=pointer]:
+                - generic [ref=e30] [cursor=pointer]:
+                  - heading "Lisa Carter" [level=3] [ref=e31] [cursor=pointer]
+                  - generic [ref=e32] [cursor=pointer]: New
+                - paragraph [ref=e33] [cursor=pointer]: Home Loan
+                - paragraph [ref=e34] [cursor=pointer]: $450,000
+          - radiogroup [ref=e36]:
+            - generic [ref=e37]:
+              - radio "F-SANITISED ACTIVE" [checked] [ref=e38] [cursor=pointer]:
+                - img [ref=e40] [cursor=pointer]
+              - generic [ref=e42]: F-SANITISED ACTIVE
+      - generic [ref=e46]:
+        - img [ref=e47]
+        - paragraph [ref=e50]: Select a borrower to view details
+      - generic [ref=e52]:
+        - generic [ref=e54]: Broker Overview
+        - generic [ref=e55]:
+          - generic [ref=e56]:
+            - heading "Robert Turner" [level=3] [ref=e57]
+            - generic [ref=e58]:
+              - generic [ref=e59]:
+                - generic [ref=e60]: "16"
+                - generic [ref=e61]: Deals
+              - generic [ref=e62]:
+                - generic [ref=e63]: 75%
+                - generic [ref=e64]: Approval Rate
+              - generic [ref=e65]:
+                - generic [ref=e66]: $7.7k
+                - generic [ref=e67]: Pending
+            - generic [ref=e68]:
+              - button "Call" [ref=e69] [cursor=pointer]:
+                - img
+                - text: Call
+              - button "Email" [ref=e70] [cursor=pointer]:
+                - img
+                - text: Email
+              - button "Chat" [ref=e71] [cursor=pointer]:
+                - img
+                - text: Chat
+          - generic [ref=e72]:
+            - heading "Onboarding Workflow" [level=4] [ref=e73]
+            - generic [ref=e74]:
+              - generic [ref=e75]:
+                - generic [ref=e76]: "1"
+                - generic [ref=e77]:
+                  - generic [ref=e78]: Deal Intake
+                  - img [ref=e79]
+              - generic [ref=e82]:
+                - generic [ref=e83]: "2"
+                - generic [ref=e84]:
+                  - generic [ref=e85]: IDV & Credit Check
+                  - img [ref=e86]
+              - generic [ref=e89]:
+                - generic [ref=e90]: "3"
+                - generic [ref=e91]:
+                  - generic [ref=e92]: Document Upload
+                  - img [ref=e93]
+              - generic [ref=e96]:
+                - generic [ref=e97]: "4"
+                - generic [ref=e98]:
+                  - generic [ref=e99]: AI Validation
+                  - img [ref=e100]
+              - generic [ref=e102]:
+                - generic [ref=e103]: "5"
+                - generic [ref=e104]:
+                  - generic [ref=e105]: Credit Committee
+                  - img [ref=e106]
+              - generic [ref=e109]:
+                - generic [ref=e110]: "6"
+                - generic [ref=e111]:
+                  - generic [ref=e112]: Approval & Docs
+                  - img [ref=e113]
+              - generic [ref=e116]:
+                - generic [ref=e117]: "7"
+                - generic [ref=e118]:
+                  - generic [ref=e119]: Funder Syndication
+                  - img [ref=e120]
+          - generic [ref=e123]:
+            - heading "AI Assistant" [level=4] [ref=e124]
+            - generic [ref=e125]:
+              - switch "E Ardsassist Enabled" [checked] [ref=e126] [cursor=pointer]
+              - generic [ref=e127]: E Ardsassist Enabled
+```

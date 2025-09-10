@@ -1,0 +1,155 @@
+{
+  "info": {
+    "name": "DemoApp API Collection",
+    "description": "Postman collection for the loan management dashboard API endpoints",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Borrowers",
+      "item": [
+        {
+          "name": "Get Pipeline",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/borrowers/pipeline",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "borrowers", "pipeline"]
+            }
+          }
+        },
+        {
+          "name": "Get Borrower Detail",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/borrowers/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "borrowers", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Request Documents",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/borrowers/:id/request-documents",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "borrowers", ":id", "request-documents"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Send to Valuer",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/borrowers/:id/send-valuer",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "borrowers", ":id", "send-valuer"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Approve Loan",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/borrowers/:id/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "borrowers", ":id", "approve"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Escalate to Credit Committee",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/borrowers/:id/escalate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "borrowers", ":id", "escalate"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Broker",
+      "item": [
+        {
+          "name": "Get Broker Info",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/broker/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "broker", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Onboarding",
+      "item": [
+        {
+          "name": "Get Workflow",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/onboarding/workflow",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "onboarding", "workflow"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}

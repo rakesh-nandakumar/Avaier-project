@@ -1,0 +1,171 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - heading "DemoApp" [level=1] [ref=e5]
+    - generic [ref=e6]:
+      - button [ref=e7] [cursor=pointer]:
+        - img
+      - button [ref=e8] [cursor=pointer]:
+        - img
+      - button [ref=e9] [cursor=pointer]:
+        - img
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - generic [ref=e13]:
+        - generic [ref=e15]: Borrower Pipeline
+        - generic [ref=e16]:
+          - generic [ref=e17]:
+            - tablist [ref=e18]:
+              - tab "New (2)" [selected] [ref=e19] [cursor=pointer]
+              - tab "In Review (1)" [ref=e20] [cursor=pointer]
+              - tab "Approved (0)" [ref=e21] [cursor=pointer]
+            - tabpanel "New (2)" [ref=e22]:
+              - generic [ref=e23] [cursor=pointer]:
+                - generic [ref=e24] [cursor=pointer]:
+                  - heading "Sarah Dunn" [level=3] [ref=e25] [cursor=pointer]
+                  - generic [ref=e26] [cursor=pointer]: Renew
+                - paragraph [ref=e27] [cursor=pointer]: Home Loan
+                - paragraph [ref=e28] [cursor=pointer]: $300,000
+              - generic [ref=e29] [cursor=pointer]:
+                - generic [ref=e30] [cursor=pointer]:
+                  - heading "Lisa Carter" [level=3] [ref=e31] [cursor=pointer]
+                  - generic [ref=e32] [cursor=pointer]: New
+                - paragraph [ref=e33] [cursor=pointer]: Home Loan
+                - paragraph [ref=e34] [cursor=pointer]: $450,000
+          - radiogroup [ref=e36]:
+            - generic [ref=e37]:
+              - radio "F-SANITISED ACTIVE" [checked] [ref=e38] [cursor=pointer]:
+                - img [ref=e40] [cursor=pointer]
+              - generic [ref=e42]: F-SANITISED ACTIVE
+      - generic [ref=e44]:
+        - generic [ref=e46]:
+          - generic [ref=e47]:
+            - generic [ref=e48]: Sarah Dunn
+            - generic [ref=e49]:
+              - generic [ref=e50]: sarah.dunn@example.com
+              - generic [ref=e51]: (355)123-4557
+              - generic [ref=e52]: $300,000
+          - generic [ref=e53]: In Review
+        - generic [ref=e54]:
+          - generic [ref=e56]:
+            - heading "AI Explainability" [level=3] [ref=e57]:
+              - button "AI Explainability" [expanded] [ref=e58] [cursor=pointer]:
+                - generic [ref=e59] [cursor=pointer]:
+                  - text: AI Explainability
+                  - img [ref=e60] [cursor=pointer]
+                - img [ref=e64] [cursor=pointer]
+            - region "AI Explainability" [ref=e66]:
+              - generic [ref=e68]:
+                - generic [ref=e69]:
+                  - img [ref=e70]
+                  - generic [ref=e74]: Income Inconsistent with Bank statements
+                - generic [ref=e75]:
+                  - img [ref=e76]
+                  - generic [ref=e80]: High Debt-to-Income Ratio detected
+                - generic [ref=e81]:
+                  - button "Request Documents" [ref=e82] [cursor=pointer]:
+                    - img
+                    - text: Request Documents
+                  - button "Send to Valuer" [ref=e83] [cursor=pointer]:
+                    - img
+                    - text: Send to Valuer
+                  - button "Approve" [ref=e84] [cursor=pointer]:
+                    - img
+                    - text: Approve
+          - generic [ref=e85]:
+            - heading "Loan Summary" [level=3] [ref=e86]
+            - generic [ref=e87]:
+              - generic [ref=e88]:
+                - paragraph [ref=e89]: Employment
+                - paragraph [ref=e90]: At Tech Company
+              - generic [ref=e91]:
+                - paragraph [ref=e92]: Income
+                - paragraph [ref=e93]: $120,000
+              - generic [ref=e94]:
+                - paragraph [ref=e95]: Existing Loan
+                - paragraph [ref=e96]: $240,000
+              - generic [ref=e97]:
+                - paragraph [ref=e98]: Credit Score
+                - paragraph [ref=e99]: "720"
+              - generic [ref=e100]:
+                - paragraph [ref=e101]: Source of Funds
+                - paragraph [ref=e102]: Declared
+            - generic [ref=e103]:
+              - generic [ref=e104]:
+                - img [ref=e105]
+                - generic [ref=e109]: Risk Signal
+              - paragraph [ref=e110]: Missing Source of Funds declaration
+            - button "Escalate to Credit Committee" [ref=e111] [cursor=pointer]:
+              - img
+              - text: Escalate to Credit Committee
+      - generic [ref=e113]:
+        - generic [ref=e115]: Broker Overview
+        - generic [ref=e116]:
+          - generic [ref=e117]:
+            - heading "Robert Turner" [level=3] [ref=e118]
+            - generic [ref=e119]:
+              - generic [ref=e120]:
+                - generic [ref=e121]: "16"
+                - generic [ref=e122]: Deals
+              - generic [ref=e123]:
+                - generic [ref=e124]: 75%
+                - generic [ref=e125]: Approval Rate
+              - generic [ref=e126]:
+                - generic [ref=e127]: $7.7k
+                - generic [ref=e128]: Pending
+            - generic [ref=e129]:
+              - button "Call" [ref=e130] [cursor=pointer]:
+                - img
+                - text: Call
+              - button "Email" [ref=e131] [cursor=pointer]:
+                - img
+                - text: Email
+              - button "Chat" [ref=e132] [cursor=pointer]:
+                - img
+                - text: Chat
+          - generic [ref=e133]:
+            - heading "Onboarding Workflow" [level=4] [ref=e134]
+            - generic [ref=e135]:
+              - generic [ref=e136]:
+                - generic [ref=e137]: "1"
+                - generic [ref=e138]:
+                  - generic [ref=e139]: Deal Intake
+                  - img [ref=e140]
+              - generic [ref=e143]:
+                - generic [ref=e144]: "2"
+                - generic [ref=e145]:
+                  - generic [ref=e146]: IDV & Credit Check
+                  - img [ref=e147]
+              - generic [ref=e150]:
+                - generic [ref=e151]: "3"
+                - generic [ref=e152]:
+                  - generic [ref=e153]: Document Upload
+                  - img [ref=e154]
+              - generic [ref=e157]:
+                - generic [ref=e158]: "4"
+                - generic [ref=e159]:
+                  - generic [ref=e160]: AI Validation
+                  - img [ref=e161]
+              - generic [ref=e163]:
+                - generic [ref=e164]: "5"
+                - generic [ref=e165]:
+                  - generic [ref=e166]: Credit Committee
+                  - img [ref=e167]
+              - generic [ref=e170]:
+                - generic [ref=e171]: "6"
+                - generic [ref=e172]:
+                  - generic [ref=e173]: Approval & Docs
+                  - img [ref=e174]
+              - generic [ref=e177]:
+                - generic [ref=e178]: "7"
+                - generic [ref=e179]:
+                  - generic [ref=e180]: Funder Syndication
+                  - img [ref=e181]
+          - generic [ref=e184]:
+            - heading "AI Assistant" [level=4] [ref=e185]
+            - generic [ref=e186]:
+              - switch "E Ardsassist Enabled" [checked] [ref=e187] [cursor=pointer]
+              - generic [ref=e188]: E Ardsassist Enabled
+```
